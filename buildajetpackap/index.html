@@ -16,7 +16,6 @@ h1 {
     color: #ff004d;
     text-decoration: underline;
     text-decoration-color: white;
-    margin-top: 0px;
 }
 
 .default-hidden {
@@ -177,7 +176,9 @@ canvas{
                         break;
 
                     case "item": {
-                        if (node.item.progression && node.item.useful) {
+                        if (node.item.name == "Green Paint") {
+                            nodeElement.style.color = "#00FF00";
+                        } else if (node.item.progression && node.item.useful) {
                             nodeElement.style.color = "#FFDF00";
                         } else if (node.item.progression) {
                             nodeElement.style.color = "#AF99EF";
@@ -200,7 +201,7 @@ canvas{
             }
 
             chat.appendChild(messageElement);
-            messageElement.scrollIntoView(false);
+            messageElement.scrollIntoView({ container: "nearest" })
         }
         // end chat from phar
 
@@ -232,6 +233,14 @@ canvas{
                 [7,5,45],
             "Gold Statue":
                 [8,1,50],
+            "Rapid Dive":
+                [27,3,68],
+            "Shield":
+                [28,3,71],
+            "Insurance":
+                [29,5,74],
+            "Green Paint":
+                [30,1,79],
         }
 
 
@@ -303,6 +312,8 @@ canvas{
                 [24, 13],
             "Insurance":
                 [25, 14],
+            "Green Paint":
+                [26, 15],
         }
 
         /*
@@ -312,11 +323,13 @@ canvas{
             12-20: vanilla upgrades
             21: money filler
             22: hostile trap
-            23-25: custom upgrades
-            26-39: unused
+            23-26: custom upgrades
+            27-30: ap shop
+            31-39: unused
             40: options byte
             41: (deathlink) 1 if someone else died
             42: (deathlink) 1 if we died
+            43-127: unused
         */
 
         const base_id = 0
@@ -339,6 +352,9 @@ canvas{
             }
             if (packet.slot_data.options.nerf_sky_fish) {
                 optionsByte += 8;
+            }
+            if (packet.slot_data.options.ap_shop) {
+                optionsByte += 16;
             }
             gpio[40] = optionsByte;
         }
@@ -483,9 +499,7 @@ canvas{
 
     </script>
 
-<body bgcolor=#303030>
-
-    <br>
+<body>
 
     <center><div>
 
