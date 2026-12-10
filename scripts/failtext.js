@@ -16,9 +16,16 @@ var splashes = [
     "ILLEGAL INSTRUCTION"
 ]
 
+allChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+
 function generateSplash() {
     var randomSplash = splashes[Math.floor(Math.random() * splashes.length)];
+    var randomLink = "";
+    for (let i = 0; i < Math.round(Math.random() * 10) + 5; i++) {
+        randomLink += allChars[Math.floor(Math.random() * allChars.length)];
+    }
     $("#failtext").text(randomSplash);
+    $("#unsafety").attr("href", randomLink);
 }
 
 $(document).ready(function() {
